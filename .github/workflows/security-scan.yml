@@ -16,16 +16,16 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Run Microsoft Security DevOps
-        uses: microsoft/security-devops-action@v3
+        uses: microsoft/security-devops-action@v2
         id: msdo
 
       - name: Upload results to Security tab
-        uses: github/codeql-action/upload-sarif@v2
+        uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: ${{ steps.msdo.outputs.sarifFile }}
 
       - name: Run Microsoft Security DevOps
-        uses: microsoft/security-devops-action@v3
+        uses: microsoft/security-devops-action@v2
         id: msdo-check
         continue-on-error: true
       
