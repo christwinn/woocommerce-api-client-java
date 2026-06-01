@@ -38,6 +38,8 @@ jobs:
             echo "Found: "; 
             grep -c '"level": "error"' ${{ steps.msdo.outputs.sarifFile }}
             echo "";
+            grep -A 10 -B 10 '"level": "error"' ${{ steps.msdo.outputs.sarifFile }}
+            echo "";
             cat ${{ steps.msdo.outputs.sarifFile }};
             echo "Critical vulnerabilities found!"
             exit 1
