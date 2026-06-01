@@ -16,10 +16,23 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Run Microsoft Security DevOps
-        uses: microsoft/security-devops-action@v1
+        uses: microsoft/security-devops-action@v3
         id: msdo
 
       - name: Upload results to Security tab
         uses: github/codeql-action/upload-sarif@v2
         with:
           sarif_file: ${{ steps.msdo.outputs.sarifFile }}
+
+      - name: Run Microsoft Security DevOps
+        uses: microsoft/security-devops-action@v3
+        id: msdo
+        continue-on-error: true
+      
+      - name: Check for critical vulnerabilities
+        run: |
+          # Parse SARIF results, fail if critical findings exist
+          if grep -q '"level": "error"' ${{ steps.msdo.outputs.sarifFile }}; then
+            echo "Critical vulnerabilities found!"
+            exit 1
+          fi
