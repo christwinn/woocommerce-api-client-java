@@ -33,7 +33,9 @@ jobs:
         run: |
           # Parse SARIF results, fail if critical findings exist
           if grep -q '"level": "error"' ${{ steps.msdo.outputs.sarifFile }}; then
+            echo "Found: "; 
             grep -c '"level": "error"' ${{ steps.msdo.outputs.sarifFile }}
+            echo "";
             cat ${{ steps.msdo.outputs.sarifFile }};
             echo "Critical vulnerabilities found!"
             exit 1
